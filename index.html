@@ -19,7 +19,7 @@
     <meta name="twitter:description" content="کتاب‌فروشی نگار در هرات؛ رمان، شعر، کودک و کتاب‌های آموزشی." />
     <meta name="twitter:image" content="assets/books/poetry.svg" />
     <link rel="icon" href="assets/books/poetry.svg" type="image/svg+xml" />
-    <title>نگار | کتاب‌فروشی هرات</title>
+    <title>نگار</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -31,7 +31,7 @@
   <body class="home-site">
     <div class="welcome-toast" id="welcome-toast" role="status" aria-live="polite" hidden>
       <span class="welcome-toast-icon" aria-hidden="true">✦</span>
-      <span><strong>به نگار خوش آمدید</strong><small>دنیای کتاب‌های دوست‌داشتنی، همین‌جاست.</small></span>
+      <span><strong>به کتاب‌فروشی نگار خوش آمدید</strong><small>یک کتاب خوب، آغازِ دنیایی تازه است.</small></span>
     </div>
     <main class="phone-page home-page">
       <header class="topbar">
@@ -414,11 +414,12 @@
     <script>
       (() => {
         const welcome = document.getElementById("welcome-toast");
-        try {
-          if (sessionStorage.getItem("negar-welcome-shown")) return;
-          sessionStorage.setItem("negar-welcome-shown", "1");
-        } catch (_) {
-          // Keep the greeting usable when browser storage is unavailable.
+        if (document.referrer) {
+          try {
+            if (new URL(document.referrer).origin === window.location.origin) return;
+          } catch (_) {
+            // Treat an unreadable referrer as a fresh visit.
+          }
         }
         welcome.hidden = false;
         welcome.classList.add("is-visible");
